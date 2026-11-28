@@ -1,0 +1,253 @@
+body {
+    max-width: 1500px;
+    min-width: 400px;
+    margin: 0 auto;
+    font-family: "Roboto Serif", serif;
+    background-color: var(--dark-color);
+}
+
+:root {
+    --dark-color: #222126;
+    --grey-color: #C8C8C8;
+    --primary-color: #1c1f1e;
+    --white-color: #EEEEEE;
+    --secondary-color: #b48b6d;
+    --neutral-color: #f0e7d8;
+}
+
+header, footer {
+    background-color: var(--dark-color);
+}
+
+h1, h2, h3 {
+    font-family: "Merriweather Sans", serif;
+    
+}
+
+/* Formatting Header */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--dark-color);
+    
+    padding: 0.5rem 2rem;
+    color: var(--white-color);
+
+}
+
+header p {
+    font-size: x-small;
+}
+
+.header-container-h {
+    display: flex;
+}
+
+.header-container-l {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: x-large;
+    color: var(--white-color);
+}
+
+header a {
+    text-decoration: none;
+}
+
+header img {
+    width: 60px;
+    height: auto;
+    margin-right: 1rem;
+    background-color: var(--white-color);
+    border-radius: 1rem;
+}
+
+
+
+/* Formatting footer */
+
+footer {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-gap: 1rem;
+    background-color: var(--dark-color);
+    padding: 1rem 2rem;
+    align-items: center;
+}
+
+footer p {
+    margin: 0;
+    color: var(--white-color);
+    font-size: small;
+}
+
+.sociallinks {
+    display: flex;
+}
+
+.sociallinks img {
+    width: 40px;
+    height: auto;
+    padding-left: 10px;
+}
+
+/* Formatting book cards */
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 1rem;
+    padding: 1rem;
+    text-align: center;
+    font-weight: 600;
+    font-size: medium;
+}
+
+.book-card {
+    color: var(--dark-color);
+    padding: 0.5rem;
+    text-align: center;
+    font-size: x-small;
+    list-style: none;
+    
+}
+
+.book-card a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+.book-card img {
+    padding: 1rem;
+    object-fit: cover;
+    width: 100px;
+    height: auto;
+    transition: transform 0.3s ease-in-out; /* Smooth transition */
+   
+}
+
+.book-card:hover img {
+    transform: scale(1.1); /* Slightly enlarge the image */
+}
+
+.boook-card p,
+.book-card h2 {
+    margin: .5rem;
+}
+
+/* Formatting orange button */
+
+.orange-button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.orange-button:hover {
+    background-color: #FE4C40;
+}
+
+
+
+.orange-button:active {
+    transform: scale(0.95); 
+}
+
+/* Formatting Hero Image */
+
+.hero {
+    position: relative;
+
+}
+
+picture {
+    background-color: var(--grey-color);
+}
+
+.hero img {
+    width: 100%;
+    height: auto;
+
+}
+@media screen and (min-width: 600px) {
+
+    body {
+        min-width: 1000px;
+
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: x-large;
+    }
+
+    /* Formatting Navigation */
+
+    #hamButton {
+        display: none;
+    }
+
+    ul.menuLinks,
+    ul.menuLinks.open {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    ul.menuLinks a:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: 1rem;
+    }
+
+    #staticNav {
+        grid-template-rows: 1fr;
+    }
+
+    #staticNav {
+        display: grid;
+    }
+
+    #animatedNav {
+        display: none;
+    }
+
+    /* Formatting footer */
+    footer {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .sociallinks {
+        justify-content: center;
+    }
+
+    .footer-right-grid-container {
+        text-align: end;
+    }
+
+    /* Formatting cards */
+
+    .cards {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        font-size: x-large;
+    }
+    
+    .book-card {
+        font-size: small;
+    }
+    
+    .book-card img {
+        width: 200px;  
+    }
+    
+}

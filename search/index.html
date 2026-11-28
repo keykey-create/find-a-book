@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="Find A Book - Search">
+    <meta property="og:description" content="Search for and browse books based on your favorite genres and authors here at Find A Book.">
+    <meta property="og:type" content="website">
+    
+    <title>Find A Book - Search</title>
+    <meta name="description"
+        content="Search for and browse books based on your favorite genres and authors here at Find A Book.">
+    <meta name="author" content="Keyarra Bassett">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/global.css">
+    <script src="js/loadheaderfooter.js" type="module"></script>
+</head>
+
+<body>
+    <header id="header"><div class="header-container-h">
+    <a href="/">
+        <img class="logo" src="/images/logo.webp" alt="Logo">
+    </a>
+    <div class="header-container-l">
+        <a href="/">
+            <h1>Find A Book</h1>
+        </a>
+    </div>
+</div>
+<button id="hamButton"></button>
+<nav id="staticNav">
+    <ul class="menuLinks">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/search/index.html">Search</a></li>
+        <li><a href="/saved/index.html">Saved Books</a></li>
+    </ul>
+</nav></header>
+
+    <nav id="animatedNav"></nav>
+
+    <main>
+        <div class="search-container">
+            <div class="row">
+                <select id="genre">
+                    <option value="Fiction">Fiction</option>
+                    <option value="History">History</option>
+                    <option value="Science">Science</option>
+                    <option value="Fantasy">Fantasy</option>
+                    <option value="Romance">Romance</option>
+                    <option value="Mystery">Mystery</option>
+                    <option value="Biography">Biography</option>
+                </select>
+                <button class="orange-button" id="genreSearch">Filter</button>
+            </div>
+            <div class="row">
+                <input type="text" id="bookQuery" placeholder="Enter book title or author">
+                <button class="orange-button" id="textSearch">Search</button>
+            </div>
+        </div>
+        <div class="cards" id="book-cards"></div>
+    </main>
+
+
+    <footer id="footer"><div class="footer-left-grid-item">
+    <p><strong>Find A Book</strong></p>
+</div>
+<div class="footer-right-grid-container">
+    <p>WDD330 Final Project</p>
+    <p>Keyarra Bassett</p>
+</div></footer>
+</body>
+
+</html>
