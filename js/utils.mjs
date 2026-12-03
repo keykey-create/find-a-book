@@ -40,3 +40,53 @@ export async function loadHeaderFooter(headerSRC, footerSRC, navSRC) {
     renderWithTemplate(footerTemplate, footerElement);
     renderWithTemplate(navTemplate, navElement);
 }
+
+// Function to load a modal template dynamically
+export async function loadModal() {
+    const modalTemplate = await loadTemplate("../../pages/partials/author-modal.html");
+    const modalElement = document.querySelector("#authorModal");
+    renderWithTemplate(modalTemplate, modalElement);
+}
+
+// Retrieve data from local storage
+export function getLocalStorage(key) {
+    return JSON.parse(localStorage.getItem(key));
+}
+
+// Save data to local storage
+export function setLocalStorage(key, data) {
+    localStorage.setItem(key, JSON.stringify(data));
+}
+
+// Check if it is a new day and update the stored date accordingly
+export function isNewDay() {
+    const today = new Date().toISOString().split('T')[0]; // Get current date in YYYY-MM-DD format
+    const lastCheckedDay = localStorage.getItem('lastCheckedDay');
+    if (lastCheckedDay !== today) {
+        localStorage.setItem('lastCheckedDay', today); // Update last checked day
+        return true;
+    }
+    return false;
+}
+
+// Check whether the current Monday-based week differs from the last checked week
+export function isNewWeek() {
+    const weekStart = new Date();
+    weekStart.setHours(0, 0, 0, 0);
+    weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7));
+    const currentWeek = `${weekStart.getFullYear()}-${String(weekStart.getMonth() + 1).padStart(2, '0')}-${String(weekStart.getDate()).padStart(2, '0')}`;
+    const lastCheckedWeek = localStorage.getItem('lastCheckedAuthorWeek');
+
+    if (lastCheckedWeek !== currentWeek) {
+        localStorage.setItem('lastCheckedAuthorWeek', currentWeek);
+        return true;
+    }
+    return false;
+}
+
+// Function to retrieve URL parameters by key
+export function getParams(param) {
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+    return urlParams.get(param);
+}
