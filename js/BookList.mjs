@@ -8,7 +8,7 @@ function bookCardTemplate(book) {
   const id = book.id; // Get book ID for linking to details page
 
   return `<li class="book-card">
-      <a href="/pages/book_details/index.html?book=${id}">
+      <a href="/search/book.html?book=${id}">
         <img src="${image}" alt="Book Cover">
         <h2>${title}</h2>
         <p><strong>Author:</strong> ${authors}</p>
@@ -93,7 +93,12 @@ export default class BookList {
   async listBookByCategory() {
     // Fetch books by category from data source
     const bookList = await this.dataSource.getData();
-    this.renderList(bookList.items);
+    if (bookList && bookList.items) {
+      renderListWithTemplate(bookCardTemplate, this.listElement, bookList.items, "afterbegin", true);
+    } else {
+      this.listElement.innerHTML = "";
+      console.warn("No books found for this search.");
+    }
   }
 
   async listFavoriteBooks(list) {

@@ -1,21 +1,3 @@
-// async function searchBooks(query) {
-//   const url = `https://openlibrary.org/search.json?title=${encodeURIComponent(query)}`;
-  
-//   try {
-//     const response = await fetch(url);
-//     if (!response.ok) {
-//       throw new Error(`HTTP error! Status: ${response.status}`);
-//     }
-    
-//     const data = await response.json();
-//     console.log(data.docs); // Array of matching book objects
-//     return data.docs;
-//   } catch (error) {
-//     console.error("Failed to fetch books:", error);
-//   }
-// }
-// I was practicing using the Open Library API to search for books by title. The function constructs a URL with the search query, fetches the data, and logs the results.
-// I will change this a bit next week, but for now I just wanted to make sure I could connect with this API
 
 export default class OpenLibraryServices {
     constructor() {
@@ -45,42 +27,64 @@ export default class OpenLibraryServices {
         ];
     }
 
-    // Fetch author data from Wikipedia API
     async getData(query) {
-        const url = `https://openlibrary.org{encodeURIComponent(query)}`;
-    
-        try {
-            const response = await fetch(url);
-            const data = await response.json();
-            return data; // Return the fetched data
-        } catch (error) {
-            console.error('Error fetching author data:', error);
-            return null; // Return null in case of an error
+        const response = await fetch(
+            `https://openlibrary.org/search/authors.json?q=${encodeURIComponent(query)}`
+        );
+        if (!response.ok) {
+            throw new Error(`Open Library author search failed with status ${response.status}`);
         }
+
+        const { docs } = await response.json();
+        const match = docs && docs[0];
+        if (!match || !match.key) {
+            return null;
+        }
+
+        return this.getAuthorDetails(match.key, match.name);
     }
 
-    // Fetch random author data from the predefined list
-    async getRandomData() {
-        // Select 4 random authors from the list
-        const queries = this.famousAuthors.sort(() => 0.5 - Math.random()).slice(0, 4);
-
-        try {
-            // Fetch data for all selected authors in parallel
-            const responses = await Promise.all(
-                queries.map(async (query) => {
-                    const response = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(query)}`);
-                    if (!response.ok) return null; // Skip if response is not successful
-                    return response.json();
-                })
-            );
-
-            // Filter out unsuccessful responses
-            const randomAuthors = responses.filter(author => author !== null);
-            return randomAuthors;
-
-        } catch (error) {
-            console.error("Error fetching random authors:", error);
-            return [];
+    async getAuthorDetails(authorKey, fallbackName) {
+        const authorPath = authorKey.startsWith("/") ? authorKey : `/authors/${authorKey}`;
+        const [authorResponse, worksResponse] = await Promise.all([
+            fetch(`https://openlibrary.org${authorPath}.json`),
+            fetch(`https://openlibrary.org${authorPath}/works.json?limit=10`)
+        ]);
+        if (!authorResponse.ok || !worksResponse.ok) {
+            throw new Error("Open Library could not load the author details and works.");
         }
+
+        const author = await authorResponse.json();
+        const worksData = await worksResponse.json();
+        const bio = typeof author.bio === "string" ? author.bio : author.bio?.value;
+        const photoId = author.photos && author.photos[0];
+        const name = author.name || fallbackName;
+        const photoUrl = photoId ? `https://covers.openlibrary.org/a/id/${photoId}-M.jpg` : "";
+        const biography = bio || "No biography is available in Open Library.";
+
+        return {
+            key: authorPath,
+            name,
+            title: name,
+            bio: biography,
+            extract: biography,
+            photoUrl,
+            thumbnail: photoUrl ? { source: photoUrl } : null,
+            content_urls: { desktop: { page: `https://openlibrary.org${authorPath}` } },
+            works: worksData.entries || []
+        };
+    }
+
+    async getRandomData() {
+        const queries = [...this.famousAuthors].sort(() => 0.5 - Math.random()).slice(0, 4);
+        const authors = await Promise.all(queries.map(async query => {
+            try {
+                return await this.getData(query);
+            } catch (error) {
+                console.error(`Error fetching Open Library author "${query}":`, error);
+                return null;
+            }
+        }));
+        return authors.filter(Boolean);
     }
 }

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Author Details - Find A Book</title>
+    <meta name="description" content="Author details and works from Open Library.">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/global.css">
+    <script src="/js/headerFooter.js" type="module"></script>
+    <script src="/js/authorPage.js" type="module"></script>
+</head>
+
+<body>
+    <header id="header"></header>
+    <nav id="animatedNav"></nav>
+
+    <main>
+        <section class="book-detail-container">
+            <img id="author-image" alt="" hidden>
+            <div class="book-info">
+                <h1 id="author-name">Loading author...</h1>
+                <p id="author-bio"></p>
+                <p id="author-status" role="status"></p>
+                <h2>Works</h2>
+                <ul id="author-works"></ul>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer"></footer>
+</body>
+
+</html>

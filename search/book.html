@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="Find A Book - Book Details">
+    <meta property="og:description" content="View detailed information about your favorite books here at Find A Book.">
+    <meta property="og:type" content="website">
+    
+    <title>Find A Book - Book Details</title>
+    <meta name="description"
+        content="View detailed information about your favorite books here at Find A Book.">
+    <meta name="author" content="Keyarra Bassett">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/global.css">
+    <script src="/js/headerFooter.js" type="module"></script>
+    <script src="/js/book.js" type="module"></script>
+</head>
+
+<body>
+    <header id="header"></header>
+    <nav id="animatedNav"></nav>
+
+    <main>
+        <div class="book-detail-container">
+            <img id="book-cover" src="/images/white.png" alt="Book Cover">
+            <div class="book-info">
+                <h1 id="book-title">Loading...</h1>
+                <div id="book-author"></div>
+                <p id="book-description"></p>
+                <p><strong>Publisher:</strong> <span id="book-publisher"></span></p>
+                <p><strong>Published Date:</strong> <span id="book-date"></span></p>
+                <p><strong>Page Count:</strong> <span id="book-pages"></span></p>
+            </div>
+        </div>
+        <div class="button-container">
+            <button class="orange-button" id="favButton"></button>
+        </div>
+        <div id="authorModal" class="modal"></div>
+    </main>
+
+
+    <footer id="footer"></footer>
+</body>
+
+</html>
