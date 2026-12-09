@@ -1,10 +1,11 @@
+
+
 body {
-    max-width: 1500px;
-    min-width: 400px;
     margin: 0 auto;
     font-family: "Roboto Serif", serif;
     background-color: var(--dark-color);
 }
+
 
 :root {
     --dark-color: #222126;
@@ -13,6 +14,13 @@ body {
     --white-color: #EEEEEE;
     --secondary-color: #b48b6d;
     --neutral-color: #f0e7d8;
+}
+
+body.book-page {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
 }
 
 header, footer {
@@ -68,6 +76,70 @@ header img {
     background-color: var(--white-color);
     border-radius: 1rem;
 }
+
+/* Formatting Navigation */
+
+#animatedNav {
+    background-color: var(--dark-color);
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s ease-out;
+}
+
+#staticNav {
+    display: none;
+}
+
+nav ul {
+    overflow: hidden;
+}
+
+#animatedNav.open {
+    grid-template-rows: 1fr;
+}
+
+#hamButton {
+    font-size: 2rem;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    width: 100%;
+    text-align: right;
+    padding: .25rem 2vw;
+}
+
+#hamButton::before {
+    content: "\2630";
+
+}
+
+ul.menuLinks li a {
+    display: block;
+    padding: .75rem 2vw;
+    color: #fff;
+    text-decoration: none;
+}
+
+.active {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+ul.menuLinks {
+    display: block;
+    list-style-type: none;
+    /* affects large */
+    margin: 0;
+}
+
+#hamButton.open::before {
+    content: "x";
+}
+
+ul.menuLinks.open {
+    display: block;
+}
+
 
 
 
@@ -169,6 +241,7 @@ footer p {
 
 .hero {
     position: relative;
+    margin-top: 2rem;
 
 }
 
@@ -179,9 +252,11 @@ picture {
 .hero img {
     width: 100%;
     height: auto;
-
 }
+
+
 @media screen and (min-width: 600px) {
+
 
     body {
         min-width: 1000px;

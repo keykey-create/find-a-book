@@ -5,7 +5,7 @@ export default class BookDetails {
         this.bookId = bookId; // Unique identifier for the book
         this.book = {}; // Object to store book details
         this.dataSource = dataSource; // Data source for fetching book details
-        this.isFavorite = false; // Boolean to track if book is a favorite
+        this.isSaved = false; // Track whether the book is saved
         this.favButton = document.getElementById("favButton"); // Reference to favorite button
     }
 
@@ -18,59 +18,67 @@ export default class BookDetails {
             console.error("Error initializing book details:", error);
         }
 
-        // Check if the book is already a favorite
-        this.checkForFavorite();
+        // Check if the book is already saved
+        this.checkIfSaved();
         this.setFavButton();
         this.addEventListeners();
     }
 
-    checkForFavorite() {
-        let favorites = getLocalStorage("favorites");
+    checkIfSaved() {
+        const storedBooks = getLocalStorage("saved");
+        const savedBooks = Array.isArray(storedBooks)
+            ? storedBooks
+            : getLocalStorage("favorites");
 
-        if (Array.isArray(favorites)) {
-            this.isFavorite = favorites.some(book => book.id === this.book.id);
+        if (Array.isArray(savedBooks)) {
+            this.isSaved = savedBooks.some(book => book.id === this.book.id);
         }
     }
 
-    addBookToFavorite() {
-        this.checkForFavorite();
-        let favorites = getLocalStorage("favorites");
+    saveBook() {
+        this.checkIfSaved();
+        const storedBooks = getLocalStorage("saved");
+        let savedBooks = Array.isArray(storedBooks)
+            ? storedBooks
+            : getLocalStorage("favorites");
 
-        if (Array.isArray(favorites) && !this.isFavorite) {
-            favorites.push(this.book);
-            this.isFavorite = true;
-            this.favButton.innerHTML = "Remove from favorite";
-        } else if (!Array.isArray(favorites)) {
-            favorites = [this.book];
-            this.isFavorite = true;
-            this.favButton.innerHTML = "Remove from favorite";
+        if (!Array.isArray(savedBooks)) {
+            savedBooks = [];
         }
 
-        setLocalStorage("favorites", favorites);
+        if (!this.isSaved) {
+            savedBooks.push(this.book);
+            this.isSaved = true;
+            this.favButton.textContent = "Remove saved book";
+        }
+
+        setLocalStorage("saved", savedBooks);
     }
 
-    removeBookFromFavorite() {
-        let favorites = getLocalStorage("favorites");
+    removeSavedBook() {
+        const storedBooks = getLocalStorage("saved");
+        let savedBooks = Array.isArray(storedBooks)
+            ? storedBooks
+            : getLocalStorage("favorites");
 
-        if (!Array.isArray(favorites)) {
-            favorites = [];
+        if (!Array.isArray(savedBooks)) {
+            savedBooks = [];
         }
 
-        // Find the index of the book by comparing IDs
-        let index = favorites.findIndex(book => book.id === this.book.id);
+        const index = savedBooks.findIndex(book => book.id === this.book.id);
 
         if (index !== -1) {
-            favorites.splice(index, 1); // Remove the book from the array
-            setLocalStorage("favorites", favorites); // Save updated array
-            this.isFavorite = false;
-            this.favButton.innerHTML = "Add to favorite";
+            savedBooks.splice(index, 1);
+            setLocalStorage("saved", savedBooks);
+            this.isSaved = false;
+            this.favButton.textContent = "Save book";
         } else {
-            console.log("Book not found in favorites");
+            console.warn("Book was not found in saved books.");
         }
     }
 
     renderBookDetails(data) {
-        document.getElementById("book-cover").src = data.volumeInfo.imageLinks ? data.volumeInfo.imageLinks.thumbnail : '/images/cover.webp';
+        document.getElementById("book-cover").src = data.volumeInfo.imageLinks ? data.volumeInfo.imageLinks.thumbnail : '/images/book-cover.webp';
         document.getElementById("book-cover").alt = data.volumeInfo.title || "Unknown Title";
         document.getElementById("book-title").textContent = data.volumeInfo.title || "Unknown Title";
         document.getElementById("book-author").textContent = data.volumeInfo.authors ? data.volumeInfo.authors.join(", ") : "Unknown Author";
@@ -87,21 +95,21 @@ export default class BookDetails {
                 this.favButton.style.transform = "scale(1)";
             }, 150);
 
-            // Toggle favorite status
-            if (this.isFavorite) {
-                this.removeBookFromFavorite();
+            // Toggle saved status
+            if (this.isSaved) {
+                this.removeSavedBook();
             } else {
-                this.addBookToFavorite();
+                this.saveBook();
             }
         });
     }
 
     setFavButton() {
         this.favButton = document.getElementById("favButton");
-        if (this.isFavorite) {
-            this.favButton.innerHTML = "Remove from favorite";
+        if (this.isSaved) {
+            this.favButton.textContent = "Remove saved book";
         } else {
-            this.favButton.innerHTML = "Add to favorite";
+            this.favButton.textContent = "Save book";
         }
     }
 }

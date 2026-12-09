@@ -4,7 +4,7 @@ import { renderListWithTemplate, isNewDay, getLocalStorage, setLocalStorage } fr
 function bookCardTemplate(book) {
   const title = book.volumeInfo.title || 'Unknown Title'; // Get book title or default to 'Unknown Title'
   const authors = book.volumeInfo.authors ? book.volumeInfo.authors.join(', ') : 'Unknown Author'; // Get authors or default to 'Unknown Author'
-  const image = book.volumeInfo.imageLinks ? book.volumeInfo.imageLinks.thumbnail : '/images/cover.webp'; // Get book cover image or use default
+  const image = book.volumeInfo.imageLinks ? book.volumeInfo.imageLinks.thumbnail : '/images/book-cover.webp'; // Get book cover image or use default
   const id = book.id; // Get book ID for linking to details page
 
   return `<li class="book-card">

@@ -7,8 +7,12 @@ export default class GoogleServices {
     }
 
     async getData() {
-        // Construct API URL with query and key
-        const url = `https://www.googleapis.com/books/v1/volumes?q=${this.query}&maxResults=${this.maxResult}&key=${apiKey}`;
+        const params = new URLSearchParams({
+            q: this.query && this.query.trim() ? this.query.trim() : "books",
+            maxResults: String(this.maxResult),
+            key: apiKey
+        });
+        const url = `https://www.googleapis.com/books/v1/volumes?${params}`;
     
         try {
             const response = await fetch(url); // Fetch data from API
@@ -20,41 +24,7 @@ export default class GoogleServices {
         }
     }
 
-    async getRandomData() {
-        // Predefined list of book genres for fetching random books
-        const queries = [
-            "subject:Fiction",
-            "subject:Mystery",
-            "subject:Romance",
-            "subject:Science%20Fiction",
-            "subject:Biography"
-        ];
 
-        let allBooks = [];
-
-        try {
-            // Fetch books from all queries in parallel
-            const responses = await Promise.all(
-                queries.map(query => fetch(`https://www.googleapis.com/books/v1/volumes?q=${query}&maxResults=40&key=${apiKey}`)
-                    .then(response => response.json()))
-            );
-
-            // Collect all books from responses
-            responses.forEach(data => {
-                if (data.items) {
-                    allBooks.push(...data.items);
-                }
-            });
-
-            // Shuffle and select 4 random books
-            const randomBooks = allBooks.sort(() => 0.5 - Math.random()).slice(0, 4);
-
-            return randomBooks;
-
-        } catch (error) {
-            console.error("Error fetching daily books:", error);
-        }
-    }
 
     async getBooksByAuthors(authorNames) {
         if (!authorNames || authorNames.length === 0) {

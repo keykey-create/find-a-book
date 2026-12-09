@@ -9,17 +9,18 @@ function listBooks(query) {
     bookList.listBookByCategory(); // Fetch and render books by category
 }
 
-// Initial listing of books based on the selected genre
-const genre = document.getElementById('genre').value; // Get initial genre selection
-const query = `subject:${genre}`; // Construct query string
-listBooks(query); // Fetch and display books for the selected genre
+function getGenreQuery() {
+    const genre = document.getElementById("genre").value;
+    return genre ? `subject:${genre}` : "books";
+}
+
+// Initially show books from any genre
+listBooks(getGenreQuery());
 
 // Event listener for genre-based book search
 const genreSearchButton = document.getElementById("genreSearch");
 genreSearchButton.addEventListener('click', () => {
-    const genre = document.getElementById('genre').value; // Get updated genre selection
-    const query = `subject:${genre}`; // Construct query string
-    listBooks(query); // Fetch and display books for the new genre
+    listBooks(getGenreQuery());
 });
 
 // Event listener for text-based book search
@@ -34,8 +35,7 @@ textSearchButton.addEventListener('click', () => {
         return;
     }
 
-    const query = `${encodeURIComponent(text)}`; // Encode search term for URL query
-    listBooks(query); // Fetch and display books based on search term
+    listBooks(text); // Fetch and display books based on search term
     textBox.value = ""; // Clear input box after search
 });
 

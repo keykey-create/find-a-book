@@ -4,7 +4,7 @@ import { renderListWithTemplate, isNewWeek, getLocalStorage, setLocalStorage } f
 function authorCardTemplate(author) {
   const name = author.name || author.title || 'Unknown Author';
   const bio = author.bio || author.extract || 'No biography available in Open Library.';
-  const image = author.photoUrl || author.thumbnail?.source || '/images/cover.webp';
+  const image = author.photoUrl || author.thumbnail?.source || '/images/book-cover.webp';
   const safeName = name.replace(/[&<>"']/g, character => ({
     '&': '&amp;',
     '<': '&lt;',

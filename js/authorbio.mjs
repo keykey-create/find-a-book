@@ -62,7 +62,7 @@ export default class AuthorDetails {
             // Update modal content with author details
             document.getElementById("title").innerText = data.title;
             document.getElementById("summary").innerText = data.extract;
-            document.getElementById("wikiLink").href = data.content_urls.desktop.page;
+            document.getElementById("openLibraryLink").href = data.content_urls.desktop.page;
 
             // Display author image if available, otherwise hide the image element
             if (data.thumbnail) {

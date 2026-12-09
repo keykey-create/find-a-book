@@ -21,6 +21,9 @@ export function renderWithTemplate(template, parentElement, data, callback) {
 // Function to load an HTML template from a given path
 async function loadTemplate(path) {
     const res = await fetch(path);
+    if (!res.ok) {
+        throw new Error(`Failed to load template "${path}": ${res.status}`);
+    }
     const template = await res.text();
     return template;
 }
@@ -43,7 +46,7 @@ export async function loadHeaderFooter(headerSRC, footerSRC, navSRC) {
 
 // Function to load a modal template dynamically
 export async function loadModal() {
-    const modalTemplate = await loadTemplate("../../pages/partials/author-module.html");
+    const modalTemplate = await loadTemplate("/partials/author-modal.html");
     const modalElement = document.querySelector("#authorModal");
     renderWithTemplate(modalTemplate, modalElement);
 }
