@@ -27,16 +27,19 @@ h2 {
 
 .cta-button {
     position: absolute;
-    bottom: 10px;
-    right: 10px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     background-color: var(--neutral-color);
     color: black;
-    border: 10 px;
-    padding: 10px 15px;
+    padding: clamp(1rem, 2vw, 1.75rem) clamp(2rem, 4vw, 3.5rem);
     border-radius: 4px;
     cursor: pointer;
     transition: background-color 0.3s ease;
     text-decoration: none;
+    font-size: clamp(1.25rem, 2.5vw, 2rem);
+    font-weight: 700;
+    white-space: nowrap;
 }
 
 .cta-button:hover {
@@ -44,7 +47,7 @@ h2 {
 }
 
 .cta-button:active {
-    transform: scale(0.95); /* Slightly shrink on click */
+    transform: translate(-50%, -50%) scale(0.95);
 }
 
 
@@ -92,11 +95,6 @@ h1:hover {
 
 @media screen and (min-width: 600px) {
     
-    .cta-button {
-        bottom: 20px;
-        right: 20px;
-    }
-
     /* Formatting authors */
 
     .author-card {
