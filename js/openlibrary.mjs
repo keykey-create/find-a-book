@@ -2,8 +2,9 @@
 export default class OpenLibraryServices {
     constructor() {
         // List of famous authors to be used for fetching random author data
+        // I just googled "famous authors" and copied the list from the first page of results. I also added some authors that I personally like.
         this.famousAuthors = [
-            "William Shakespeare", "Leo Tolstoy", "Jane Austen", "Mark Twain", "Charles Dickens",
+            "William Shakespeare", "Agatha Christie","Leo Tolstoy", "Jane Austen", "Mark Twain", "Charles Dickens",
             "Fyodor Dostoevsky", "George Orwell", "Virginia Woolf", "J.R.R. Tolkien", "Ernest Hemingway",
             "Gabriel García Márquez", "Franz Kafka", "Homer", "James Joyce", "Harper Lee",
             "Miguel de Cervantes", "Emily Dickinson", "Herman Melville", "Victor Hugo", "Dante Alighieri",
@@ -22,7 +23,7 @@ export default class OpenLibraryServices {
             "Jorge Luis Borges", "Italo Calvino", "Roberto Bolaño", "Thomas Mann", "Hermann Hesse",
             "Johann Wolfgang von Goethe", "Bertolt Brecht", "Elfriede Jelinek", "Franz Werfel", "Erich Maria Remarque",
             "Yasunari Kawabata", "Kenzaburō Ōe", "Banana Yoshimoto", "Jun'ichirō Tanizaki", "Murasaki Shikibu",
-            "Laozi", "Mo Yan", "Naguib Mahfouz", "Taha Hussein", "Khalil Gibran",
+            "Laozi", "Mo Yan", "Naguib Mahfouz", "Taha Hussein", "Khalil Gibran","Rick Riordan", "Suzanne Collins", "Veronica Roth", "John Green", "Rainbow Rowell",
             "Yaşar Kemal", "Nazım Hikmet", "Elif Shafak", "Ahmet Hamdi Tanpınar", "Peyami Safa"
         ];
     }
